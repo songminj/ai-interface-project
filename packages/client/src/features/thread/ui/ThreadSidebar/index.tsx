@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollArea } from '@radix-ui/react-scroll-area';
-import { MessageSquare, Trash2, Edit2, ChevronLeft, ChevronRight, Settings } from 'lucide-react';
+import { MessageSquare, Trash2, Edit2, ChevronLeft, ChevronRight, Settings, Plus } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { SearchInput, EmptyState } from '@/shared/ui';
 
@@ -96,7 +96,7 @@ export const ThreadSidebar: React.FC<ThreadSidebarProps> = ({
                 {/* Collapsed Header */}
                 <div className="p-4 border-b border-gray-700">
                     <div className="flex items-center justify-between">
-                        <MessageSquare className="w-6 h-6 text-gray-300" />
+                        {/* <MessageSquare className="w-6 h-6 text-gray-300" /> */}
                         <button
                             onClick={onToggleCollapse}
                             className="p-1 text-gray-400 hover:text-gray-200 rounded"
@@ -112,9 +112,9 @@ export const ThreadSidebar: React.FC<ThreadSidebarProps> = ({
                     <button
                         onClick={onNewThread}
                         className="w-full p-2 text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors"
-                        title="New Chat"
+                        title="Create New Chat"
                     >
-                        <MessageSquare className="w-5 h-5 mx-auto" />
+                        <Plus className="w-5 h-5 mx-auto" />
                     </button>
                 </div>
 
@@ -184,7 +184,7 @@ export const ThreadSidebar: React.FC<ThreadSidebarProps> = ({
                 />
             </div>
 
-            <ScrollArea className="flex-1">
+            <ScrollArea className="h-full flex-1 overflow-hidden overflow-y-auto">
                 <div className="p-2">
                     {filteredThreads.length === 0 ? (
                         <EmptyState
