@@ -24,13 +24,13 @@ export const useSendMessageMutation = () => {
         mutationFn: async ({ content, threadId }: SendMessageParams) => {
             setLoading(true);
 
-            // Create user message
+            // Create user messag
             const userMessage: ChatMessage = {
                 id: uuidv4(),
                 role: 'user',
                 content,
                 createdAt: new Date().toISOString(),
-                status: 'success',
+                status: 'sending',
             };
 
             addMessage(userMessage);
@@ -38,12 +38,20 @@ export const useSendMessageMutation = () => {
             try {
                 // Get current messages for the request
                 const currentMessages = [
-                    ...useChatStore.getState().messages.filter((m) => m.status === 'success'),
-                    userMessage,
+                    ...useChatStore
+                        .getState()
+                        .messages.filter((m) => m.status === 'success' || m.id === userMessage.id), // Include pending message
                 ];
 
                 // Send request
                 const response = await chatApi.sendMessage(currentMessages, threadId || currentThreadId);
+                if (!response.ok) {
+                    // Handle unsuccessful response
+                    updateMessage(userMessage.id, { status: 'error' }); // Update status to 'error'
+                    return Promise.reject(new Error('메시지 전송 실패')); // Re-throw the error to trigger onError
+                }
+
+                updateMessage(userMessage.id, { status: 'success' }); // Update status to 'success'
 
                 // Create placeholder assistant message
                 const assistantPlaceholderId = uuidv4();
