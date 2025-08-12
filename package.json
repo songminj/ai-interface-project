@@ -45,6 +45,7 @@
     },
     "dependencies": {
         "@fastify/swagger": "^9.5.0",
-        "@fastify/swagger-ui": "^5.2.2"
+        "@fastify/swagger-ui": "^5.2.2",
+        "js-tiktoken": "^1.0.21"
     }
 }
